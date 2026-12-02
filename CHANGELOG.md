@@ -1,3 +1,9 @@
+## 2.13.1 (2026-12-02)
+
+### Fix
+
+- **ci**: push the bump commit and its tag atomically
+
 ## 2.13.0 (2026-12-02)
 
 ### Feat
