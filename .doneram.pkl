@@ -15,6 +15,7 @@ afterPatch = "uv run --no-project clear_ctt_skipped.py && uv run --no-project --
 local freshnessYml = ".github/workflows/freshness.yml"
 local bumpYml = ".github/workflows/bump_version.yml"
 local pkgFreshnessYml = "package_template/.github/workflows/freshness.yml"
+local pkgBumpYml = "package_template/.github/workflows/bump_version.yml"
 local pkgTestsYml = "package_template/.github/workflows/tests.yml.jinja"
 
 /// A `uses: owner/repo@<sha> # <tag>` GitHub Action pin, one capture group
@@ -32,6 +33,7 @@ tools = new {
     sites = new {
       actionPin("actions/checkout")
       new Config.Site { file = bumpYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+|v[\d.]+)"# }
+      new Config.Site { file = pkgBumpYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+)"# }
       new Config.Site { file = pkgFreshnessYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+)"# }
       new Config.Site { file = pkgTestsYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+|v[\d.]+)"# }
     }
@@ -39,7 +41,10 @@ tools = new {
   ["commitizen-action"] = new {
     resolver = "github-branch"
     resolverName = "commitizen-tools/commitizen-action@master"
-    sites = new { new Config.Site { file = bumpYml; pattern = #"commitizen-tools/commitizen-action@([0-9a-f]{40} # master|[0-9a-f]{40}|master)"# } }
+    sites = new {
+      new Config.Site { file = bumpYml; pattern = #"commitizen-tools/commitizen-action@([0-9a-f]{40} # master|[0-9a-f]{40}|master)"# }
+      new Config.Site { file = pkgBumpYml; pattern = #"commitizen-tools/commitizen-action@([0-9a-f]{40} # master|[0-9a-f]{40}|master)"# }
+    }
   }
   ["create-github-app-token"] = new {
     resolver = "github-action"
