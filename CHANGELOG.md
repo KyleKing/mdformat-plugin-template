@@ -1,3 +1,9 @@
+## 2.13.0 (2026-12-02)
+
+### Feat
+
+- **ci**: bump, tag, and publish generated plugins from a workflow
+
 ## 2.12.0 (2026-11-13)
 
 ### Feat
