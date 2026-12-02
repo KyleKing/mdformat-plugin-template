@@ -9,6 +9,9 @@
 amends "package://github.com/kyleking/doneram/releases/download/v3.1.0/doneram@3.1.0#/Config.pkl"
 import "package://github.com/kyleking/doneram/releases/download/v3.1.0/doneram@3.1.0#/Config.pkl"
 
+/// Brings the rendered .ctt output back in sync after any patch.
+afterPatch = "uv run --no-project clear_ctt_skipped.py && uv run --no-project --with copier-template-tester==2.4.0b0 ctt"
+
 local freshnessYml = ".github/workflows/freshness.yml"
 local bumpYml = ".github/workflows/bump_version.yml"
 local pkgFreshnessYml = "package_template/.github/workflows/freshness.yml"
