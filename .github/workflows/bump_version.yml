@@ -30,7 +30,13 @@ jobs:
         with:
           branch: main
           changelog_increment_filename: body.md
+          push: false
           github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # One atomic push: a rejected branch push must not leave the tag behind.
+      - name: Push the bump commit and tag together
+        if: env.REVISION != env.PREVIOUS_REVISION
+        run: git push --atomic origin HEAD:main "refs/tags/$REVISION"
 
       - name: Generate GitHub Release Notes
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
