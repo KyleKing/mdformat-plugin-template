@@ -2,7 +2,7 @@ r"""Security guard: ReDoS and XSS regression tests for the render layer.
 
 Two failure modes matter when a plugin renders untrusted markdown to HTML:
 
-- **ReDoS** — a regex with overlapping/nested quantifiers backtracks
+- **ReDoS**: a regex with overlapping/nested quantifiers backtracks
   super-linearly on adversarial input. The guard below *derives* payloads from
   the plugin's own fixtures: each fixture input is a known-valid activation, so
   amplifying a homogeneous character run inside it drives the plugin's real
@@ -11,7 +11,7 @@ Two failure modes matter when a plugin renders untrusted markdown to HTML:
   timing path runs `mdformat.text`, which is the only path that reaches a
   postprocessor-only plugin's regexes.
 
-- **XSS** — a default render rule interpolates captured token content into markup
+- **XSS**: a default render rule interpolates captured token content into markup
   without escaping. This cannot be derived from fixtures (the probe has to land
   in the specific sink), so `_INJECTION_CASES` is an explicit list you extend as
   the plugin grows sinks. Each case asserts the raw marker never survives in the
