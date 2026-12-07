@@ -1,7 +1,7 @@
 [tools]
-"cargo:mdsf" = "latest"
-"pipx:prek" = "latest"
-"pipx:pytest-watcher" = "latest"
+"cargo:mdsf" = "0.12.1"
+"pipx:prek" = "0.6.0"
+"pipx:pytest-watcher" = "0.6.3"
 "pipx:tox" = {uvx_args = "--with tox-uv>=1.29.0", version = "latest"}
 python = ["3.10.22", "3.14.10"]
-uv = "latest"
+uv = "0.13.13"
