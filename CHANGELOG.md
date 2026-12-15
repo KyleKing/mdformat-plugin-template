@@ -1,3 +1,9 @@
+## 2.13.2 (2026-12-15)
+
+### Fix
+
+- **lint**: rename ruff rules for 0.17 and raise its floor, run Freshness monthly
+
 ## 2.13.1 (2026-12-02)
 
 ### Fix
