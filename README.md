@@ -19,6 +19,10 @@ alias copier-update='copier update --UNSAFE --conflict=rej'
 alias copier-auto-update='copier-update --defaults'
 ```
 
+## Git object format
+
+This template has no `git_object_format` question and assumes a sha1 repository. A sha256 repository needs `GIT_DEFAULT_HASH=sha256` for `copier update`, and a sha1 repository cannot switch later without a history rewrite. See [git-object-format.md](https://github.com/KyleKing/my_go_template/blob/main/docs/git-object-format.md).
+
 ## Local Development
 
 ```sh
