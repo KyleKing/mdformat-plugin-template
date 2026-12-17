@@ -95,6 +95,8 @@ Before publishing for the first time, configure Trusted Publishing on PyPI:
 
 ### Publishing a Release
 
+The maintainer works trunk-based on `main`: commit small Conventional Commits straight to `main` and push, with no feature branches or pull requests for personal projects. Contributors other than the maintainer fork the repository and open a pull request.
+
 The `Bump Version` workflow runs on every push to `main`. When commits since the last tag include a `feat`, `fix`, or breaking change, it runs `commitizen` to bump the version (in `pyproject.toml` and `mdformat_{{ plugin_name }}/__init__.py`), pushes the `bump:` commit and `v<version>` tag, and dispatches `tests.yml` on that tag, which builds and publishes to PyPI.
 
 To preview or bump by hand, run `tox -e cz -- --dry-run` or `tox -e cz -- --increment PATCH` (or `MINOR`, `MAJOR`), then `git push origin main --follow-tags`. The tag push triggers the same publish.

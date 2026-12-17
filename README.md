@@ -41,3 +41,5 @@ copier update . --UNSAFE --conflict=rej --defaults
 ## Releases
 
 Any push to the repository `main` branch triggers a version bump based on [`commitizen` rules (`fix`, `feat`, etc.)](https://commitizen-tools.github.io/commitizen/)
+
+This repository is trunk-based: commit small Conventional Commits straight to `main` and push, with no feature branches or pull requests for the maintainer's own changes, so the push is the release step. Fetch and rebase before pushing, because the `bump:` commit moves `main`. Contributors other than the maintainer fork the repository and open a pull request.

@@ -134,6 +134,8 @@ Three footguns to avoid:
 ## Development Notes
 
 - Do not use `uv` commands (there is no `uv.lock` file). Always use `tox` (installed via mise and available on PATH), which manages environments and dependencies
+- The maintainer works trunk-based on `main`: no feature branches and no pull requests for personal projects. Commit small Conventional Commits straight to `main` and push. Contributors other than the maintainer fork the repository and open a pull request
+- Pushing to `main` is the release step: the `Bump Version` workflow cuts a release for every `feat` or `fix` commit, so fetch and rebase before pushing because the `bump:` commit moves `main`
 
 This file is template-owned and `copier update` keeps it current. Put project-specific guidance in `AGENTS.local.md` (loaded below when present) or in a nested `AGENTS.md` scoped to its directory.
 
