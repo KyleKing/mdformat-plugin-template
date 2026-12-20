@@ -1,3 +1,9 @@
+## 2.14.0 (2026-12-20)
+
+### Feat
+
+- **hooks**: refuse owner commits off main
+
 ## 2.13.2 (2026-12-15)
 
 ### Fix
