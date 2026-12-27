@@ -34,7 +34,7 @@ tools = new {
       actionPin("actions/checkout")
       new Config.Site { file = bumpYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+|v[\d.]+)"# }
       new Config.Site { file = pkgBumpYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+)"# }
-      new Config.Site { file = pkgFreshnessYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+)"# }
+      new Config.Site { file = pkgFreshnessYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+)"#; expect = 2 }
       new Config.Site { file = pkgTestsYml; pattern = #"actions/checkout@([0-9a-f]{40} # v[\d.]+|v[\d.]+)"# }
     }
   }
@@ -67,7 +67,7 @@ tools = new {
     resolverName = "kyleking/doneram"
     sites = new {
       actionPin("kyleking/doneram")
-      new Config.Site { file = pkgFreshnessYml; pattern = #"kyleking/doneram@([0-9a-f]{40} # v[\d.]+)"# }
+      new Config.Site { file = pkgFreshnessYml; pattern = #"kyleking/doneram@([0-9a-f]{40} # v[\d.]+)"#; expect = 2 }
     }
   }
   ["doneram-schema"] = new {
@@ -83,7 +83,7 @@ tools = new {
     resolverName = "kyleking/doneram"
     sites = new {
       new Config.Site { file = freshnessYml; pattern = #"version: v([\d.]+)"# }
-      new Config.Site { file = pkgFreshnessYml; pattern = #"version: v([\d.]+)"# }
+      new Config.Site { file = pkgFreshnessYml; pattern = #"version: v([\d.]+)"#; expect = 2 }
     }
   }
   ["gh-action-pypi-publish"] = new {
