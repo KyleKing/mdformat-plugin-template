@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0
 
       - name: Bump version and tag
-        uses: commitizen-tools/commitizen-action@338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff # master
+        uses: commitizen-tools/commitizen-action@338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff
         with:
           branch: main
           changelog: false
